@@ -1,7 +1,4 @@
-// 1. URL WEB APP GOOGLE APPS SCRIPT JAVA ORION (SUDAH TERPASANG):
-const API_URL = "https://script.google.com/macros/s/AKfycbzqAJLJ1jm08z2HEJhyVrCOZBr4LauQ-ys1BrY-jGkMBLurnrq8F6-79c71tENzEhCu/exec";
-
-// 2. NOMOR WHATSAPP ADMIN JAVA ORION:
+const API_URL = "https://google.com";
 const nomorWA = "6287767371119";
 
 let mejaTerpilih = "";
@@ -38,9 +35,7 @@ async function muatStatusMeja(tanggal) {
         if (span) span.innerText = "Booked";
       }
     });
-  } catch (err) {
-    console.log("Menunggu koneksi database...");
-  }
+  } catch (err) {}
 }
 
 function resetTampilanDenah() {
@@ -115,12 +110,12 @@ async function kirimMejaWA(e) {
     + "*Jumlah Tamu:* " + encodeURIComponent(pax) + " orang%0A%0A"
     + "Mohon konfirmasinya. Terima kasih.";
 
-  const domainWA = "https://whatsapp.com";
-  window.open(domainWA + nomorWA + "&text=" + pesan, "_blank");
+  const linkTujuan = "https://" + "https://whatsapp.com" + nomorWA + "&text=" + pesan;
+  window.open(linkTujuan, "_blank");
 }
 
 function pesanLangsung(layanan) {
   const pesan = "Halo Admin JAVA ORION, saya ingin reservasi / pre-order: *" + encodeURIComponent(layanan) + "*. Mohon infonya.";
-  const domainWA = "https://whatsapp.com";
-  window.open(domainWA + nomorWA + "&text=" + pesan, "_blank");
+  const linkTujuan = "https://" + "https://whatsapp.com" + nomorWA + "&text=" + pesan;
+  window.open(linkTujuan, "_blank");
 }
