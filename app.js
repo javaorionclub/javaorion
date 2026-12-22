@@ -1,5 +1,5 @@
 // GANTI NOMOR WHATSAPP ADMIN JAVA ORION DI SINI (awali dengan 62)
-const nomorWA = "6281234567890";
+const nomorWA = "6287767371119";
 let mejaTerpilih = "";
 
 function pilihMeja(el, kode, zona, kap, harga) {
