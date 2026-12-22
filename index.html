@@ -1,37 +1,180 @@
-      <div><div class="tag">Best Seller</div><h3>ORION ROYAL PARTY PACK</h3><p>2 Botol Premium Spirits + 1 Champagne + Prioritas Akses VIP.</p></div>
-      <button type="button" class="btn-gold" onclick="pesanLangsung('Pre-Order: Orion Royal Party Pack')">Pre-Order via WA</button>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JAVA ORION | Luxury Lounge, Club & Karaoke</title>
+  <link rel="stylesheet" href="style.css?v=7">
+</head>
+<body>
+
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+
+<header>
+  <a href="#" class="brand">JAVA ORION</a>
+  <div class="menu">
+    <a href="#floorplan">Denah Meja</a>
+    <a href="#ktv">Private KTV</a>
+    <a href="#menu">Bottle Menu</a>
+    <a href="#events">Acara</a>
+  </div>
+  <a href="#floorplan" class="btn-gold">Reservasi</a>
+</header>
+
+<div class="hero">
+  <div class="tag">THE ULTIMATE NIGHTLIFE & ENTERTAINMENT</div>
+  <h1>ELEVATE YOUR <span class="gold">NIGHTLIFE</span></h1>
+  <p>Pilih posisi Sofa VIP atau Meja Bundar favorit Anda di sekitar Dance Floor, nikmati sajian bottle service kelas atas, dan rasakan pengalaman hiburan malam eksklusif.</p>
+  <div style="display:flex; gap:14px; flex-wrap:wrap; justify-content:center;">
+    <a href="#floorplan" class="btn-gold">Pilih Meja di Denah ↓</a>
+    <a href="#ktv" class="btn-gold" style="background:rgba(255,255,255,0.08); color:#f3e5ab; border:1px solid #d4af37;">Booking Room KTV</a>
+  </div>
+</div>
+
+<section id="floorplan">
+  <div class="sec-head">
+    <h2>DENAH JAVA ORION (LANTAI 1 & LANTAI 2)</h2>
+    <span style="color:#a1a1aa; font-size:13px;">Klik bentuk Sofa atau Meja Bundar untuk melihat posisi & reservasi</span>
+  </div>
+
+  <div class="floor-wrap">
+    <div class="orion-map">
+      <div class="l1-grid">
+        <div class="col-side">
+          <div class="spot sofa-left" onclick="pilihMeja(this, 'VIP 1 (Sofa)', 'Lantai 1 — Sisi Kiri Stage', '8 - 10 Orang', 'Rp 3.500.000')">VIP 1<span>Sofa</span></div>
+          <div class="spot sofa-left" onclick="pilihMeja(this, 'VIP 2 (Sofa)', 'Lantai 1 — Sisi Kiri Tengah', '8 - 10 Orang', 'Rp 3.000.000')">VIP 2<span>Sofa</span></div>
+          <div class="static-box" style="height:95px; writing-mode:vertical-rl; transform:rotate(180deg);">BAR</div>
+        </div>
+
+        <div class="col-center">
+          <div class="stage-box">STAGE</div>
+          <div class="tb-row">
+            <div class="spot round-table" onclick="pilihMeja(this, 'TB.1 (Meja Bundar)', 'Lantai 1 — Depan Stage Kiri', '4 - 5 Orang', 'Rp 1.000.000')">TB.1<span>Meja</span></div>
+            <div class="spot round-table" onclick="pilihMeja(this, 'TB.2 (Meja Bundar)', 'Lantai 1 — Depan Stage Kanan', '4 - 5 Orang', 'Rp 1.000.000')">TB.2<span>Meja</span></div>
+          </div>
+          <div class="dance-floor">✦ DANCE FLOOR ✦</div>
+          <div class="tb-row">
+            <div class="spot round-table" onclick="pilihMeja(this, 'TB.3 (Meja Bundar)', 'Lantai 1 — Sisi Dance Floor Kiri', '4 - 5 Orang', 'Rp 1.000.000')">TB.3<span>Meja</span></div>
+            <div class="spot round-table" onclick="pilihMeja(this, 'TB.4 (Meja Bundar)', 'Lantai 1 — Sisi Dance Floor Kanan', '4 - 5 Orang', 'Rp 1.000.000')">TB.4<span>Meja</span></div>
+          </div>
+          <div class="tb-row">
+            <div class="spot round-table" onclick="pilihMeja(this, 'TB.5 (Meja Bundar)', 'Lantai 1 — Tengah Belakang', '4 - 5 Orang', 'Rp 1.000.000')">TB.5<span>Meja</span></div>
+          </div>
+        </div>
+
+        <div class="col-side" style="align-items:center;">
+          <div class="spot sofa-right" onclick="pilihMeja(this, 'SOFA 1', 'Lantai 1 — Sisi Kanan Stage', '6 - 8 Orang', 'Rp 2.500.000')">SOFA 1<span>Sofa</span></div>
+          <div class="spot sofa-right" onclick="pilihMeja(this, 'SOFA 2', 'Lantai 1 — Sisi Kanan Tengah', '6 - 8 Orang', 'Rp 2.500.000')">SOFA 2<span>Sofa</span></div>
+          <div class="spot sofa-right" onclick="pilihMeja(this, 'SOFA 3', 'Lantai 1 — Sisi Kanan Bawah', '6 - 8 Orang', 'Rp 2.000.000')">SOFA 3<span>Sofa</span></div>
+          <div class="spot round-table" onclick="pilihMeja(this, 'TB.6 (Meja Bundar)', 'Lantai 1 — Dekat Operator', '4 - 5 Orang', 'Rp 1.000.000')">TB.6<span>Meja</span></div>
+          <div class="static-box" style="width:100%; height:34px; font-size:9px;">OPRATOR</div>
+        </div>
+      </div>
+
+      <div class="l2-divider">LANTAI 2</div>
+      <div class="l2-box">
+        <div class="l2-top">
+          <div class="spot sofa-horiz" onclick="pilihMeja(this, 'VIP 3 (Sofa)', 'Lantai 2 — Balkon Kiri', '8 - 10 Orang', 'Rp 3.000.000')">VIP 3<span>Sofa</span></div>
+          <div class="spot sofa-horiz" onclick="pilihMeja(this, 'VIP 4 (Sofa)', 'Lantai 2 — Balkon Kanan', '8 - 10 Orang', 'Rp 3.000.000')">VIP 4<span>Sofa</span></div>
+        </div>
+        <div class="l2-bot">
+          <div class="spot sofa-horiz" onclick="pilihMeja(this, 'SOFA 6', 'Lantai 2 — Belakang Kiri', '6 - 8 Orang', 'Rp 2.000.000')">SOFA 6<span>Sofa</span></div>
+          <div class="spot sofa-horiz" onclick="pilihMeja(this, 'SOFA 5', 'Lantai 2 — Belakang Tengah', '6 - 8 Orang', 'Rp 2.000.000')">SOFA 5<span>Sofa</span></div>
+          <div class="spot sofa-horiz" onclick="pilihMeja(this, 'SOFA 4', 'Lantai 2 — Belakang Kanan', '6 - 8 Orang', 'Rp 2.000.000')">SOFA 4<span>Sofa</span></div>
+          <div class="spot round-table" style="flex-shrink:0;" onclick="pilihMeja(this, 'TB.7 (Meja Bundar)', 'Lantai 2 — Pojok Kanan', '4 - 5 Orang', 'Rp 1.000.000')">TB.7<span>Meja</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="detail-panel">
+      <div class="tag">DETAIL POSISI TERPILIH</div>
+      <h3 id="d-kode" style="font-size:28px; color:#f3e5ab; margin:6px 0;">Klik Sofa / Meja</h3>
+      <p id="d-zona" style="color:#a1a1aa; font-size:13px; margin-bottom:16px;">Sentuh bentuk Sofa VIP atau Meja Bundar di denah sebelah kiri untuk melihat posisi dan melakukan reservasi.</p>
+      
+      <div style="border-top:1px solid rgba(255,255,255,0.1); padding-top:14px; font-size:14px; line-height:2;">
+        <div><strong>Kapasitas:</strong> <span id="d-kap">-</span></div>
+        <div><strong>Minimum Charge:</strong> <span id="d-harga" style="color:#d4af37; font-weight:bold;">-</span></div>
+        <div><strong>Status:</strong> <span id="d-status" style="color:#4ade80;">-</span></div>
+      </div>
+
+      <form id="form-rsvp-meja" onsubmit="kirimMejaWA(event)" style="margin-top:18px; display:none; border-top:1px solid rgba(255,255,255,0.1); padding-top:16px;">
+        <div style="margin-bottom:12px;">
+          <label style="display:block; font-size:10px; color:#d4af37; letter-spacing:1.5px; margin-bottom:5px;">NAMA PEMESAN</label>
+          <input type="text" id="rsvp-nama" required placeholder="Masukkan nama Anda" style="width:100%; padding:11px; background:#09090d; border:1px solid rgba(212,175,55,0.4); color:#fff; border-radius:8px;">
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:14px;">
+          <div>
+            <label style="display:block; font-size:10px; color:#d4af37; letter-spacing:1.5px; margin-bottom:5px;">TANGGAL</label>
+            <input type="date" id="rsvp-tgl" required style="width:100%; padding:11px; background:#09090d; border:1px solid rgba(212,175,55,0.4); color:#fff; border-radius:8px;">
+          </div>
+          <div>
+            <label style="display:block; font-size:10px; color:#d4af37; letter-spacing:1.5px; margin-bottom:5px;">JUMLAH TAMU</label>
+            <input type="number" id="rsvp-pax" min="1" value="4" required style="width:100%; padding:11px; background:#09090d; border:1px solid rgba(212,175,55,0.4); color:#fff; border-radius:8px;">
+          </div>
+        </div>
+        <button type="submit" class="btn-gold" style="width:100%; padding:14px;">Konfirmasi Reservasi via WA</button>
+      </form>
     </div>
   </div>
 </section>
 
-<section id="events">
+<section id="ktv">
   <div class="sec-head">
-    <h2>UPCOMING EVENTS & DJ</h2>
-    <span style="color:#a1a1aa; font-size:13px;">Jadwal hiburan spesial minggu ini</span>
+    <h2>PRIVATE KTV ROOMS</h2>
+    <span style="color:#a1a1aa; font-size:13px;">Ruang karaoke eksklusif dengan audio kualitas konser</span>
   </div>
   <div class="grid-3">
     <div class="card">
-      <div><div class="tag">Setiap Jumat</div><h3>VELVET LADIES NIGHT</h3><p>Live Band Performance & Exclusive Signature Cocktails sepanjang malam.</p></div>
-      <a href="#floorplan" class="btn-gold" style="text-align:center;">Pilih Meja di Denah</a>
+      <div><div class="tag">VVIP Suite</div><h3>ROYAL PRESIDENTIAL KTV</h3><p>Kapasitas 15–20 orang • Sofa kulit mewah, dual-screen karaoke system, toilet dalam & butler pribadi.</p></div>
+      <button type="button" class="btn-gold" onclick="pesanLangsung('Booking Room: Royal Presidential KTV')">Reservasi Room Ini</button>
     </div>
     <div class="card">
-      <div><div class="tag">Setiap Sabtu</div><h3>MIDNIGHT EUPHORIA</h3><p>Special Guest DJ Performance & Visual Laser Show spektakuler.</p></div>
-      <a href="#floorplan" class="btn-gold" style="text-align:center;">Pilih Meja di Denah</a>
+      <div><div class="tag">VIP Room</div><h3>ORION GOLD KTV</h3><p>Kapasitas 8–12 orang • Tata cahaya ambient RGB, koleksi lagu terupdate & paket minuman spesial.</p></div>
+      <button type="button" class="btn-gold" onclick="pesanLangsung('Booking Room: Orion Gold KTV')">Reservasi Room Ini</button>
     </div>
     <div class="card">
-      <div><div class="tag">31 Desember</div><h3>GOLDEN NEW YEAR GALA</h3><p>Countdown Celebration, Confetti Show & Champagne Toast.</p></div>
-      <a href="#floorplan" class="btn-gold" style="text-align:center;">Pilih Meja di Denah</a>
+      <div><div class="tag">Deluxe Room</div><h3>ORION SILVER KTV</h3><p>Kapasitas 4–6 orang • Nyaman untuk hangout privat bersama sahabat dengan kualitas suara jernih.</p></div>
+      <button type="button" class="btn-gold" onclick="pesanLangsung('Booking Room: Orion Silver KTV')">Reservasi Room Ini</button>
     </div>
   </div>
 </section>
 
-<footer>
-  <div class="brand" style="font-size:20px; margin-bottom:10px;">JAVA ORION</div>
-  <p>Luxury Lounge, Club & Karaoke • Purbalingga, Jawa Tengah</p>
-  <p style="margin-top:8px;">Open Daily: 19:00 - 03:00 WIB • WhatsApp RSVP: +62 877-6737-1119</p>
-  <p style="margin-top:16px; font-size:12px;">© 2026 JAVA ORION Entertainment Group. All Rights Reserved. Drink Responsibly (21+).</p>
-</footer>
+<section id="menu">
+  <div class="sec-head">
+    <h2>VIP BOTTLE & SIGNATURE MENU</h2>
+    <span style="color:#a1a1aa; font-size:13px;">Pre-order botol agar siap di meja saat Anda tiba</span>
+  </div>
+  <div class="grid-3">
+    <div class="card">
+      <div><div class="tag">Single Malt</div><h3>MACALLAN 12 YEARS</h3><p>700ml • Termasuk 4 mixers, es kristal & signature fruit platter.</p></div>
+      <button type="button" class="btn-gold" onclick="pesanLangsung('Pre-Order Botol: Macallan 12 Years')">Pre-Order via WA</button>
+    </div>
+    <div class="card">
+      <div><div class="tag">Cognac</div><h3>HENNESSY VSOP</h3><p>700ml • Termasuk 4 mixers, es kristal & premium snacks.</p></div>
+      <button type="button" class="btn-gold" onclick="pesanLangsung('Pre-Order Botol: Hennessy VSOP')">Pre-Order via WA</button>
+    </div>
+    <div class="card">
+      <div><div class="tag">Best Seller</div><h3>ORION ROYAL PARTY PACK</h3><p>2 Botol Premium Spirits + 1 Champagne + Prioritas Akses VIP.</p></div>
+Pre-Order via WA
 
-<script src="app.js?v=5"></script>
-</body>
-</html>
+UPCOMING EVENTS & DJ
+Jadwal hiburan spesial minggu ini
+
+
+
+Setiap JumatVELVET LADIES NIGHTLive Band Performance & Exclusive Signature Cocktails sepanjang malam.
+Pilih Meja di Denah
+
+
+Setiap SabtuMIDNIGHT EUPHORIASpecial Guest DJ Performance & Visual Laser Show spektakuler.
+Pilih Meja di Denah
+
+
+31 DesemberGOLDEN NEW YEAR GALACountdown Celebration, Confetti Show & Champagne Toast.
+Pilih Meja di Denah
+
+JAVA ORION
+Luxury Lounge, Club & Karaoke • Purbalingga, Jawa Tengah
+Open Daily: 19:00 - 03:00 WIB • WhatsApp RSVP: +62 877-6737-1119
+© 2026 JAVA ORION Entertainment Group. All Rights Reserved. Drink Responsibly (21+).
