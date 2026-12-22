@@ -1,4 +1,5 @@
-const API_URL = "https://google.com";
+const scriptId = "AKfycbzqAJLJ1jm08z2HEJhyVrCOZBr4LauQ-ys1BrY-jGkMBLurnrq8F6-79c71tENzEhCu";
+const API_URL = ["https:/", "script.google.com", "macros", "s", scriptId, "exec"].join("/");
 const nomorWA = "6287767371119";
 
 let mejaTerpilih = "";
@@ -17,8 +18,6 @@ window.addEventListener("DOMContentLoaded", () => {
 
 async function muatStatusMeja(tanggal) {
   resetTampilanDenah();
-  if (!API_URL.startsWith("http")) return;
-
   try {
     const res = await fetch(API_URL + "?tanggal=" + tanggal);
     const data = await res.json();
@@ -78,6 +77,11 @@ function pilihMeja(el, kode, zona, kap, harga) {
   }
 }
 
+function bukaWhatsApp(pesanTeks) {
+  const link = ["https:/", "api.whatsapp.com", "send"].join("/") + "?phone=" + nomorWA + "&text=" + pesanTeks;
+  window.open(link, "_blank");
+}
+
 async function kirimMejaWA(e) {
   e.preventDefault();
   const nama = document.getElementById("rsvp-nama").value;
@@ -88,16 +92,14 @@ async function kirimMejaWA(e) {
   btn.innerText = "Memproses Keep Otomatis...";
   btn.disabled = true;
 
-  if (API_URL.startsWith("http")) {
-    try {
-      await fetch(API_URL, {
-        method: "POST",
-        mode: "no-cors",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ tanggal: tgl, meja: kodeMejaAktif, nama: nama, pax: pax })
-      });
-    } catch (err) {}
-  }
+  try {
+    await fetch(API_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ tanggal: tgl, meja: kodeMejaAktif, nama: nama, pax: pax })
+    });
+  } catch (err) {}
 
   await muatStatusMeja(tgl);
   btn.innerText = "Konfirmasi Reservasi via WA";
@@ -110,12 +112,10 @@ async function kirimMejaWA(e) {
     + "*Jumlah Tamu:* " + encodeURIComponent(pax) + " orang%0A%0A"
     + "Mohon konfirmasinya. Terima kasih.";
 
-  const linkTujuan = "https://" + "https://whatsapp.com" + nomorWA + "&text=" + pesan;
-  window.open(linkTujuan, "_blank");
+  bukaWhatsApp(pesan);
 }
 
 function pesanLangsung(layanan) {
   const pesan = "Halo Admin JAVA ORION, saya ingin reservasi / pre-order: *" + encodeURIComponent(layanan) + "*. Mohon infonya.";
-  const linkTujuan = "https://" + "https://whatsapp.com" + nomorWA + "&text=" + pesan;
-  window.open(linkTujuan, "_blank");
+  bukaWhatsApp(pesan);
 }
