@@ -1,5 +1,5 @@
 const scriptId = "AKfycbzqAJLJ1jm08z2HEJhyVrCOZBr4LauQ-ys1BrY-jGkMBLurnrq8F6-79c71tENzEhCu";
-const API_URL = ["https:/", "script.google.com", "macros", "s", scriptId, "exec"].join("/");
+const API_URL = ["https:/", "https://google.com", "macros", "s", scriptId, "exec"].join("/");
 const nomorWA = "6287767371119";
 
 let mejaTerpilih = "";
@@ -7,7 +7,7 @@ let kodeMejaAktif = "";
 
 window.addEventListener("DOMContentLoaded", () => {
   const inputTgl = document.getElementById("rsvp-tgl");
-  const hariIni = new Date().toISOString().split("T")[0];
+  const hariIni = new Date().toISOString().split("T").at(0);
   if (inputTgl) {
     inputTgl.value = hariIni;
     inputTgl.min = hariIni;
@@ -24,7 +24,7 @@ async function muatStatusMeja(tanggal) {
     const daftarBooked = data.booked || [];
 
     document.querySelectorAll(".spot").forEach(spot => {
-      const namaSpot = spot.childNodes[0].textContent.trim();
+      const namaSpot = spot.childNodes.item(0).textContent.trim();
       if (daftarBooked.includes(namaSpot)) {
         spot.classList.add("booked");
         spot.style.background = "rgba(239, 68, 68, 0.2)";
@@ -45,7 +45,7 @@ function resetTampilanDenah() {
     spot.style.color = "";
     const span = spot.querySelector("span");
     if (span) {
-      const teks = spot.childNodes[0].textContent.trim();
+      const teks = spot.childNodes.item(0).textContent.trim();
       span.innerText = teks.startsWith("TB") ? "Meja" : "Sofa";
     }
   });
@@ -72,13 +72,13 @@ function pilihMeja(el, kode, zona, kap, harga) {
     statusEl.innerText = "Tersedia (Otomatis Keep Saat Dipesan)";
     statusEl.style.color = "#4ade80";
     formEl.style.display = "block";
-    kodeMejaAktif = el.childNodes[0].textContent.trim();
+    kodeMejaAktif = el.childNodes.item(0).textContent.trim();
     mejaTerpilih = kode + " (" + zona + ") - Min. Charge " + harga;
   }
 }
 
 function bukaWhatsApp(pesanTeks) {
-  const link = ["https:/", "api.whatsapp.com", "send"].join("/") + "?phone=" + nomorWA + "&text=" + pesanTeks;
+  const link = ["https:/", "https://whatsapp.com", "send"].join("/") + "?phone=" + nomorWA + "&text=" + pesanTeks;
   window.open(link, "_blank");
 }
 
