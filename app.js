@@ -1,17 +1,19 @@
 const scriptId = "AKfycbzqAJLJ1jm08z2HEJhyVrCOZBr4LauQ-ys1BrY-jGkMBLurnrq8F6-79c71tENzEhCu";
-const API_URL = ["https:/", "https://google.com", "macros", "s", scriptId, "exec"].join("/");
+const API_URL = "https://google.com" + scriptId + "/exec";
 const nomorWA = "6287767371119";
 
 let mejaTerpilih = "";
 let kodeMejaAktif = "";
 
-window.addEventListener("DOMContentLoaded", () => {
+window.addEventListener("DOMContentLoaded", function() {
   const inputTgl = document.getElementById("rsvp-tgl");
   const hariIni = new Date().toISOString().split("T").at(0);
   if (inputTgl) {
     inputTgl.value = hariIni;
     inputTgl.min = hariIni;
-    inputTgl.addEventListener("change", () => muatStatusMeja(inputTgl.value));
+    inputTgl.addEventListener("change", function() {
+      muatStatusMeja(inputTgl.value);
+    });
   }
   muatStatusMeja(hariIni);
 });
@@ -23,7 +25,7 @@ async function muatStatusMeja(tanggal) {
     const data = await res.json();
     const daftarBooked = data.booked || [];
 
-    document.querySelectorAll(".spot").forEach(spot => {
+    document.querySelectorAll(".spot").forEach(function(spot) {
       const namaSpot = spot.childNodes.item(0).textContent.trim();
       if (daftarBooked.includes(namaSpot)) {
         spot.classList.add("booked");
@@ -38,7 +40,7 @@ async function muatStatusMeja(tanggal) {
 }
 
 function resetTampilanDenah() {
-  document.querySelectorAll(".spot").forEach(spot => {
+  document.querySelectorAll(".spot").forEach(function(spot) {
     spot.classList.remove("booked", "active");
     spot.style.background = "";
     spot.style.borderColor = "";
@@ -52,7 +54,9 @@ function resetTampilanDenah() {
 }
 
 function pilihMeja(el, kode, zona, kap, harga) {
-  document.querySelectorAll(".spot").forEach(s => s.classList.remove("active"));
+  document.querySelectorAll(".spot").forEach(function(s) {
+    s.classList.remove("active");
+  });
   const isBooked = el.classList.contains("booked");
   if (!isBooked) el.classList.add("active");
 
@@ -78,7 +82,7 @@ function pilihMeja(el, kode, zona, kap, harga) {
 }
 
 function bukaWhatsApp(pesanTeks) {
-  const link = ["https:/", "https://whatsapp.com", "send"].join("/") + "?phone=" + nomorWA + "&text=" + pesanTeks;
+  const link = "https://whatsapp.com" + nomorWA + "&text=" + pesanTeks;
   window.open(link, "_blank");
 }
 
