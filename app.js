@@ -1,7 +1,7 @@
-// 1. TEMPEL LINK WEB APP GOOGLE APPS SCRIPT ANDA DI BAWAH INI:
+// 1. URL WEB APP GOOGLE APPS SCRIPT JAVA ORION (SUDAH TERPASANG):
 const API_URL = "https://script.google.com/macros/s/AKfycbzqAJLJ1jm08z2HEJhyVrCOZBr4LauQ-ys1BrY-jGkMBLurnrq8F6-79c71tENzEhCu/exec";
 
-// 2. GANTI NOMOR WHATSAPP ADMIN JAVA ORION (Wajib diawali 62):
+// 2. NOMOR WHATSAPP ADMIN JAVA ORION:
 const nomorWA = "6287767371119";
 
 let mejaTerpilih = "";
@@ -115,10 +115,12 @@ async function kirimMejaWA(e) {
     + "*Jumlah Tamu:* " + encodeURIComponent(pax) + " orang%0A%0A"
     + "Mohon konfirmasinya. Terima kasih.";
 
-  window.open("https://wa.me" + nomorWA + "?text=" + pesan, "_blank");
+  const domainWA = "https://whatsapp.com";
+  window.open(domainWA + nomorWA + "&text=" + pesan, "_blank");
 }
 
 function pesanLangsung(layanan) {
   const pesan = "Halo Admin JAVA ORION, saya ingin reservasi / pre-order: *" + encodeURIComponent(layanan) + "*. Mohon infonya.";
-  window.open("https://wa.me" + nomorWA + "?text=" + pesan, "_blank");
+  const domainWA = "https://whatsapp.com";
+  window.open(domainWA + nomorWA + "&text=" + pesan, "_blank");
 }
