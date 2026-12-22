@@ -122,3 +122,15 @@ section { padding: 60px 6%; max-width: 1280px; margin: auto; }
 
 footer { background: #030304; border-top: 1px solid rgba(255,255,255,0.08); padding: 45px 6% 30px; color: #71717a; font-size: 13px; text-align: center; }
 @media(max-width: 900px) { .menu { display: none; } .floor-wrap { grid-template-columns: 1fr; } .l1-grid { grid-template-columns: 78px 1fr 78px; gap: 10px; } .round-table { width: 58px; height: 58px; font-size: 11px; } .l2-bot { flex-wrap: wrap; } }
+/* Animasi Merah Berkedip untuk Meja yang Sudah Di-Keep (Booked) */
+@keyframes pulseRed {
+  0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.75); }
+  70% { box-shadow: 0 0 0 12px rgba(239, 68, 68, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+}
+.spot.booked {
+  background: rgba(239, 68, 68, 0.28) !important;
+  border-color: #ef4444 !important;
+  color: #fca5a5 !important;
+  animation: pulseRed 1.5s infinite;
+}
